@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  padding: 48px 24px 96px;
+  background: #0b0c0e;
+  color: #e6e8eb;
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+header {
+  max-width: 60ch;
+  margin: 0 auto 48px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin: 0 0 0.3em;
+}
+
+main {
+  display: grid;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #8b93a1;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.screen {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.terminal {
+  background: #120b02;
+  color: #ffb347;
+  padding: 24px;
+  min-height: 220px;
+  font: 15px/1.7 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.terminal p {
+  margin: 0 0 6px;
+}
+
+.cursor {
+  animation: blink 1.06s steps(2, start) infinite;
+}
+
+/* The component suppresses its own motion; page decoration must do the same. */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.desktop {
+  background: #101a2c;
+  padding: 24px;
+  min-height: 220px;
+}
+
+.desktop h2 {
+  margin-top: 0;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}

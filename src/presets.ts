@@ -57,6 +57,8 @@ export const presets = {
     roll: 0,
     tint: [1, 0.72, 0.28],
   },
-} as const satisfies Record<string, CrtUniforms>;
+  // No `as const`: `satisfies` already keeps `mask` narrowed to its union, and
+  // the values need to stay mutable so a resolved copy can be overridden.
+} satisfies Record<string, CrtUniforms>;
 
 export type PresetName = keyof typeof presets;

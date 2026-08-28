@@ -59,16 +59,23 @@ import 'crt-screen';
 
 ## Presets
 
-| Preset | Character |
-| --- | --- |
-| `trinitron` | Sharp aperture grille, two faint damper wires, minimal curvature |
-| `shadowmask` | Softer dot triad, heavier bloom, rounder tube |
-| `vt220` | Monochrome amber, long persistence, heavy scanlines |
-| `broadcast` | Interlaced fields, chroma bleed, slight vertical roll |
-| `handheld` | Dot-matrix LCD grid, no glow, greenish backlight |
+| Preset | Character | Status |
+| --- | --- | --- |
+| `trinitron` | Sharp aperture grille, shallow scanlines, colour intact | shipped |
+| `vt220` | Monochrome amber, heavy scanlines, no mask | shipped |
+| `shadowmask` | Softer dot triad, heavier bloom, rounder tube | v0.3 |
+| `broadcast` | Interlaced fields, chroma bleed, slight vertical roll | v0.3 |
+| `handheld` | Dot-matrix LCD grid, no glow, greenish backlight | v0.3 |
 
 Every parameter is exposed individually as a CSS custom property, so a preset is
-a starting point rather than a cage.
+a starting point rather than a cage:
+
+```html
+<crt-screen preset="trinitron" style="--crt-mask: dot-matrix; --crt-scanline-depth: 0.05">
+```
+
+Three masks are implemented today - `aperture`, `shadow` and `dot-matrix` - and
+a name the shader does not implement is ignored rather than guessed at.
 
 ## The rules that are not negotiable
 

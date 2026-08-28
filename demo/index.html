@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>crt-screen</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <header>
+      <h1>crt-screen</h1>
+      <p>
+        Both panels below are live DOM. Select the text. Click the button. The
+        effect is a shader on top, not a picture of a page.
+      </p>
+      <label>
+        <input type="checkbox" id="reduced" />
+        Simulate <code>prefers-reduced-motion: reduce</code>
+      </label>
+    </header>
+
+    <main>
+      <figure>
+        <crt-screen preset="vt220" class="screen">
+          <div class="terminal">
+            <p>VT220 TERMINAL READY</p>
+            <p>&gt; login charlie</p>
+            <p>&gt; <span class="cursor">_</span></p>
+            <p><button type="button">This button still works</button></p>
+          </div>
+        </crt-screen>
+        <figcaption>preset="vt220" - amber, heavy scanlines, no mask</figcaption>
+      </figure>
+
+      <figure>
+        <crt-screen preset="trinitron" class="screen">
+          <div class="desktop">
+            <h2>Aperture grille</h2>
+            <p>
+              Three-pixel RGB stripes, shallow scanlines and a soft vignette. The
+              text underneath is real text - try selecting this paragraph.
+            </p>
+            <p><a href="#">And this is a real link.</a></p>
+          </div>
+        </crt-screen>
+        <figcaption>preset="trinitron" - sharp, minimal, colour intact</figcaption>
+      </figure>
+
+      <figure>
+        <crt-screen preset="trinitron" class="screen" style="--crt-mask: dot-matrix; --crt-scanline-depth: 0.05">
+          <div class="desktop">
+            <h2>Custom properties</h2>
+            <p>
+              Same preset, two custom properties. Every uniform is overridable
+              individually, so a preset is a starting point rather than a cage.
+            </p>
+          </div>
+        </crt-screen>
+        <figcaption>--crt-mask: dot-matrix; --crt-scanline-depth: 0.05</figcaption>
+      </figure>
+    </main>
+
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>
