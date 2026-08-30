@@ -84,3 +84,14 @@ a {
   font: inherit;
   color: inherit;
 }
+
+.lcd {
+  background: #8ba362;
+  color: #1e2a10;
+  padding: 24px;
+  min-height: 220px;
+}
+
+.lcd h2 {
+  margin-top: 0;
+}

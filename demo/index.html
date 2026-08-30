@@ -58,6 +58,44 @@
         </crt-screen>
         <figcaption>--crt-mask: dot-matrix; --crt-scanline-depth: 0.05</figcaption>
       </figure>
+      <figure>
+        <crt-screen preset="shadowmask" class="screen">
+          <div class="desktop">
+            <h2>Shadow mask</h2>
+            <p>
+              Offset dot triads instead of vertical stripes, softer scanlines and
+              a heavier vignette. What most consumer sets actually looked like.
+            </p>
+          </div>
+        </crt-screen>
+        <figcaption>preset="shadowmask"</figcaption>
+      </figure>
+
+      <figure>
+        <crt-screen preset="broadcast" class="screen">
+          <div class="desktop">
+            <h2>Composite</h2>
+            <p>
+              Wide channel misconvergence and a slow roll. Most of what makes
+              composite video read as composite video is the colour fringing.
+            </p>
+          </div>
+        </crt-screen>
+        <figcaption>preset="broadcast" - has roll, so reduced motion changes it</figcaption>
+      </figure>
+
+      <figure>
+        <crt-screen preset="handheld" class="screen">
+          <div class="lcd">
+            <h2>Dot matrix</h2>
+            <p>
+              No scanlines and no glow, because an LCD has neither. Just the
+              pixel grid and a greenish backlight.
+            </p>
+          </div>
+        </crt-screen>
+        <figcaption>preset="handheld"</figcaption>
+      </figure>
     </main>
 
     <script type="module" src="./demo.ts"></script>

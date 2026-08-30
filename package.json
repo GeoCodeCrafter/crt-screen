@@ -1,7 +1,7 @@
 {
   "name": "crt-screen",
-  "version": "0.0.0",
-  "description": "A custom element that renders any content inside a real CRT: barrel curvature, aperture-grille mask, scanlines, phosphor persistence, bloom and chromatic aberration, with pointer events inverse-mapped through the distortion.",
+  "version": "0.1.0",
+  "description": "A custom element that renders any content inside a CRT: aperture-grille, shadow-mask and dot-matrix shaders, scanlines, vignette and mains flicker - composited over live, interactive DOM rather than a captured image.",
   "keywords": [
     "webgl",
     "shader",
@@ -10,9 +10,9 @@
     "retro",
     "custom-element",
     "web-component",
-    "post-processing",
     "glsl",
-    "canvas"
+    "canvas",
+    "prefers-reduced-motion"
   ],
   "license": "MIT",
   "author": "OpusDevs",
@@ -25,7 +25,9 @@
   },
   "homepage": "https://github.com/GeoCodeCrafter/crt-screen#readme",
   "type": "module",
-  "sideEffects": ["./dist/index.js"],
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -37,15 +39,22 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=18.18" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "demo": "vite serve demo"
+    "demo": "vite serve demo",
+    "demo:build": "vite build"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -56,5 +65,7 @@
     "vite": "^6.0.0",
     "vitest": "^2.1.8"
   },
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }

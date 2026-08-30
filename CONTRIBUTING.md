@@ -1,30 +1,39 @@
 # Contributing
 
-Thanks for looking. This is early - the fastest way to help is to try it and
-tell me where it lied to you.
-
-## Getting set up
+## Setup
 
 ```bash
 npm install
 npm test
-npm run demo
+npm run demo    # the panels page on :5173
 ```
 
-## The rules that are not negotiable
+## Where the testable bits are
 
-1. **Reduced motion removes movement, never the look.** Every animated uniform
-   is suppressed under `prefers-reduced-motion: reduce`.
-2. **Content survives without WebGL.** No context means plain children, not a
-   blank box.
-3. **One rAF loop and one GL context per element.**
+`uniforms.ts` and `scheduler.ts` hold every decision the library makes — which
+preset, what a custom property resolves to, how out-of-range values get clamped,
+when the frame loop starts and stops. Those are pure and covered.
+
+`gl/` and `element.ts` aren't unit tested, and I'd argue they shouldn't be. jsdom
+has no WebGL, so a mocked context would only assert that the code calls the
+functions it obviously calls. They get checked by rendering and reading pixels
+back instead.
+
+If you add a shader pass, add the uniform to `presets.ts` and `uniforms.ts`
+first, with its clamp range, and let the pass read it from there.
+
+## Things I'd push back on
+
+1. **Reduced motion has to keep the look.** Zero the movement, keep the mask,
+   scanlines, tint and vignette. There's a test asserting every preset still
+   renders as *something* with motion off.
+2. **No WebGL means plain content**, never a blank box or a thrown error.
+3. **One rAF loop for the page**, however many screens are on it.
 4. **No runtime dependencies.**
 
-Each of these has tests behind it. If you find yourself editing those tests to
-make a change pass, stop and reconsider the change.
+## Adding a preset
 
-## Pull requests
-
-- One change per pull request.
-- A bug fix comes with the test that would have caught it.
-- Run the checks before pushing; CI runs the same ones.
+It's a bundle of uniform values in `presets.ts`. It needs to survive the clamp
+unchanged (there's a test), and only name masks the shader actually implements.
+Worth adding a panel to the demo too — that's how you find out whether it looks
+like anything.
