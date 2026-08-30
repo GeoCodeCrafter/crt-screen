@@ -26,7 +26,9 @@
   "homepage": "https://github.com/GeoCodeCrafter/crt-screen#readme",
   "type": "module",
   "sideEffects": [
-    "./dist/index.js"
+    "./dist/index.js",
+    "./dist/index.cjs",
+    "./src/index.ts"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

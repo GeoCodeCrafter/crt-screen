@@ -21,6 +21,12 @@ Overlay mode, five presets, three masks.
 
 ### Fixed while building it
 
+- **The deployed demo was a blank page, silently.** `package.json` lists
+  `sideEffects` as `./dist/index.js`, so when the demo imports the *source*
+  Rollup decides the module is side-effect free and drops the entire library.
+  No error, no warning, a 1.3 kB bundle containing nothing but Vite's polyfill.
+  The demo now imports `defineCrtScreen` and calls it, and `src/index.ts` is
+  listed in `sideEffects` too.
 - **`broadcast` had no scanlines at all.** It shipped with `scanlinePitch: 2`,
   and at dpr 1 that samples the scanline cosine exactly on its zero crossings
   every row, so the term is constant and you get flat darkening. Reading a

@@ -1,4 +1,11 @@
-import '../src/index.js';
+// Imported and called explicitly rather than relying on the module's side
+// effect. package.json lists sideEffects as ./dist/index.js only, so when the
+// demo imports the *source* Rollup considers it side-effect-free and drops the
+// whole library - which it duly did, and the deployed demo was a blank page with
+// no error to show for it.
+import { defineCrtScreen } from '../src/index.js';
+
+defineCrtScreen();
 
 /**
  * The reduced-motion checkbox does not fake the media query - it sets the
