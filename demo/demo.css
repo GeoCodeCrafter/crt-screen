@@ -85,6 +85,21 @@ a {
   color: inherit;
 }
 
+/* A default button inside the amber terminal multiplies down to a solid bar with
+   unreadable text. Give it the terminal's own look so it reads as part of the
+   screen rather than as a rendering fault. */
+.terminal button {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.terminal button:hover {
+  background: rgba(255, 179, 71, 0.16);
+}
+
 .lcd {
   background: #8ba362;
   color: #1e2a10;

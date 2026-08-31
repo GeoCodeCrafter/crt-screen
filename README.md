@@ -8,6 +8,11 @@ and the content underneath stays live.
 
 **[Try it →](https://geocodecrafter.github.io/crt-screen/)**
 
+![Dragging a text selection across the CRT panel, then scrolling through the shadow mask, composite and dot-matrix presets](docs/demo.gif)
+
+That selection being draggable is the entire argument. You can't do that to a
+picture of a terminal.
+
 ```html
 <crt-screen preset="trinitron">
   <h1>Still a real h1. Still selectable. Still clickable.</h1>
@@ -109,6 +114,21 @@ the trinitron preset gives:
 - the centre brighter than the corner
 
 Which is a stronger statement about whether it works than any mock would be.
+
+## The GIF above
+
+Generated, not screen-recorded:
+
+```bash
+npm run demo &
+npm run demo:gif
+```
+
+Playwright drives the demo and `gifenc` encodes the frames — Playwright's own
+ffmpeg is a stripped webm-only build with no GIF muxer. One palette is shared
+across every frame, which matters more here than usual: the masks are
+fine-grained, and per-frame quantising makes them shimmer, which is precisely
+the artefact this effect must not have.
 
 ## Not built yet
 
