@@ -100,7 +100,7 @@ or this only ever gets used once in a demo.
 
 ## Testing
 
-33 unit tests, over the parts where a decision gets made: uniform resolution and
+34 unit tests, over the parts where a decision gets made: uniform resolution and
 clamping, tint parsing, the reduced-motion store, and the shared scheduler.
 
 The GL code isn't unit tested and I don't think it should be — mocking a GL
