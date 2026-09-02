@@ -15,7 +15,7 @@
     "prefers-reduced-motion"
   ],
   "license": "MIT",
-  "author": "OpusDevs",
+  "author": "OpusDevs <opusdevs@proton.me>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GeoCodeCrafter/crt-screen.git"
